@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal Mengajar - Sistem Informasi Bimbel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-2 sidebar p-0">
+                <div class="text-center text-white py-4">
+                    <i class="bi bi-book-fill" style="font-size: 2.5rem;"></i>
+                    <h5 class="mt-2">Bimbel System</h5>
+                    <small>Portal Tutor</small>
+                </div>
+                <nav class="nav flex-column">
+                    <a class="nav-link" href="dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a>
+                    <a class="nav-link active" href="jadwal.html"><i class="bi bi-calendar3"></i> Jadwal Mengajar</a>
+                    <a class="nav-link" href="presensi.html"><i class="bi bi-check2-square"></i> Presensi</a>
+                    <a class="nav-link" href="materi.html"><i class="bi bi-journal-text"></i> Materi</a>
+                    <a class="nav-link" href="tugas.html"><i class="bi bi-clipboard-check"></i> Tugas & Penilaian</a>
+                    <a class="nav-link" href="siswa.html"><i class="bi bi-people"></i> Data Siswa</a>
+                    <a class="nav-link" href="profil.html"><i class="bi bi-person"></i> Profil</a>
+                    <a class="nav-link" href="../index.html"><i class="bi bi-box-arrow-right"></i> Logout</a>
+                </nav>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-10 content-wrapper">
+                <div class="page-header">
+                    <h2>Jadwal Mengajar</h2>
+                    <p class="text-muted">Kelola jadwal mengajar Anda</p>
+                </div>
+
+                <!-- Stats -->
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="card stat-card bg-primary text-white">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h3 class="mb-0">8</h3>
+                                    <p class="mb-0">Kelas Minggu Ini</p>
+                                </div>
+                                <i class="bi bi-calendar3 icon"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card stat-card bg-success text-white">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h3 class="mb-0">3</h3>
+                                    <p class="mb-0">Kelas Hari Ini</p>
+                                </div>
+                                <i class="bi bi-calendar-check icon"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card stat-card bg-warning text-white">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h3 class="mb-0">45</h3>
+                                    <p class="mb-0">Total Siswa</p>
+                                </div>
+                                <i class="bi bi-people icon"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card stat-card bg-info text-white">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h3 class="mb-0">16</h3>
+                                    <p class="mb-0">Jam/Minggu</p>
+                                </div>
+                                <i class="bi bi-clock icon"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calendar View -->
+                <div class="card mb-4">
+                    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Kalender Desember 2024</h5>
+                        <div>
+                            <button class="btn btn-sm btn-outline-primary"><i class="bi bi-chevron-left"></i></button>
+                            <button class="btn btn-sm btn-outline-primary"><i class="bi bi-chevron-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="text-center">Senin</th>
+                                        <th class="text-center">Selasa</th>
+                                        <th class="text-center">Rabu</th>
+                                        <th class="text-center">Kamis</th>
+                                        <th class="text-center">Jumat</th>
+                                        <th class="text-center">Sabtu</th>
+                                        <th class="text-center">Minggu</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="calendar-day"></td>
+                                        <td class="calendar-day"></td>
+                                        <td class="calendar-day"></td>
+                                        <td class="calendar-day"></td>
+                                        <td class="calendar-day"></td>
+                                        <td class="calendar-day">
+                                            <strong>1</strong>
+                                            <div class="calendar-event bg-primary text-white">08:00 - 12 IPA</div>
+                                            <div class="calendar-event bg-success text-white">13:00 - 11 IPA</div>
+                                        </td>
+                                        <td class="calendar-day"><strong>2</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="calendar-day">
+                                            <strong>3</strong>
+                                            <div class="calendar-event bg-primary text-white">08:00 - 12 IPA</div>
+                                        </td>
+                                        <td class="calendar-day bg-light">
+                                            <strong>4</strong>
+                                            <div class="calendar-event bg-primary text-white">08:00 - 12 IPA</div>
+                                            <div class="calendar-event bg-success text-white">13:00 - 11 IPA</div>
+                                        </td>
+                                        <td class="calendar-day">
+                                            <strong>5</strong>
+                                            <div class="calendar-event bg-warning text-dark">10:00 - 10 IPA</div>
+                                        </td>
+                                        <td class="calendar-day">
+                                            <strong>6</strong>
+                                            <div class="calendar-event bg-primary text-white">08:00 - 12 IPA</div>
+                                        </td>
+                                        <td class="calendar-day">
+                                            <strong>7</strong>
+                                            <div class="calendar-event bg-success text-white">13:00 - 11 IPA</div>
+                                        </td>
+                                        <td class="calendar-day">
+                                            <strong>8</strong>
+                                            <div class="calendar-event bg-primary text-white">08:00 - 12 IPA</div>
+                                        </td>
+                                        <td class="calendar-day"><strong>9</strong></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jadwal Minggu Ini -->
+                <div class="card">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">Jadwal Mengajar Minggu Ini</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Hari</th>
+                                        <th>Waktu</th>
+                                        <th>Kelas</th>
+                                        <th>Materi</th>
+                                        <th>Ruangan</th>
+                                        <th>Jumlah Siswa</th>
+                                        <th>Status</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Senin</td>
+                                        <td>08:00 - 10:00</td>
+                                        <td>12 IPA</td>
+                                        <td>Integral Tak Tentu</td>
+                                        <td>Ruang A1</td>
+                                        <td>30 siswa</td>
+                                        <td><span class="badge bg-success">Selesai</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-info">
+                                                <i class="bi bi-eye"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr class="table-primary">
+                                        <td>Selasa</td>
+                                        <td>08:00 - 10:00</td>
+                                        <td>12 IPA</td>
+                                        <td>Integral Tentu</td>
+                                        <td>Ruang A1</td>
+                                        <td>30 siswa</td>
+                                        <td><span class="badge bg-warning">Berlangsung</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-primary">
+                                                <i class="bi bi-check2-square"></i> Presensi
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Selasa</td>
+                                        <td>13:00 - 15:00</td>
+                                        <td>11 IPA</td>
+                                        <td>Trigonometri</td>
+                                        <td>Ruang A1</td>
+                                        <td>28 siswa</td>
+                                        <td><span class="badge bg-secondary">Akan Datang</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary">
+                                                <i class="bi bi-eye"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Rabu</td>
+                                        <td>10:00 - 12:00</td>
+                                        <td>10 IPA</td>
+                                        <td>Persamaan Kuadrat</td>
+                                        <td>Ruang A1</td>
+                                        <td>25 siswa</td>
+                                        <td><span class="badge bg-secondary">Akan Datang</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary">
+                                                <i class="bi bi-eye"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Kamis</td>
+                                        <td>08:00 - 10:00</td>
+                                        <td>12 IPA</td>
+                                        <td>Aplikasi Integral</td>
+                                        <td>Ruang A1</td>
+                                        <td>30 siswa</td>
+                                        <td><span class="badge bg-secondary">Akan Datang</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary">
+                                                <i class="bi bi-eye"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Jumat</td>
+                                        <td>13:00 - 15:00</td>
+                                        <td>11 IPA</td>
+                                        <td>Fungsi Trigonometri</td>
+                                        <td>Ruang A1</td>
+                                        <td>28 siswa</td>
+                                        <td><span class="badge bg-secondary">Akan Datang</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary">
+                                                <i class="bi bi-eye"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Sabtu</td>
+                                        <td>08:00 - 10:00</td>
+                                        <td>12 IPA</td>
+                                        <td>Latihan Soal Integral</td>
+                                        <td>Ruang A1</td>
+                                        <td>30 siswa</td>
+                                        <td><span class="badge bg-secondary">Akan Datang</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary">
+                                                <i class="bi bi-eye"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

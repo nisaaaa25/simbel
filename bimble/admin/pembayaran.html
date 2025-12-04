@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran - Sistem Informasi Bimbel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-2 sidebar p-0">
+                <div class="text-center text-white py-4">
+                    <i class="bi bi-book-fill" style="font-size: 2.5rem;"></i>
+                    <h5 class="mt-2">Bimbel System</h5>
+                    <small>Admin Panel</small>
+                </div>
+                <nav class="nav flex-column">
+                    <a class="nav-link" href="dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a>
+                    <a class="nav-link" href="siswa.html"><i class="bi bi-people"></i> Data Siswa</a>
+                    <a class="nav-link" href="tutor.html"><i class="bi bi-person-badge"></i> Data Tutor</a>
+                    <a class="nav-link" href="kelas.html"><i class="bi bi-calendar3"></i> Jadwal Kelas</a>
+                    <a class="nav-link" href="presensi.html"><i class="bi bi-check2-square"></i> Presensi</a>
+                    <a class="nav-link active" href="pembayaran.html"><i class="bi bi-cash-coin"></i> Pembayaran</a>
+                    <a class="nav-link" href="materi.html"><i class="bi bi-journal-text"></i> Materi & Tugas</a>
+                    <a class="nav-link" href="laporan.html"><i class="bi bi-file-earmark-text"></i> Laporan</a>
+                    <a class="nav-link" href="notifikasi.html"><i class="bi bi-bell"></i> Notifikasi</a>
+                    <a class="nav-link" href="../index.html"><i class="bi bi-box-arrow-right"></i> Logout</a>
+                </nav>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-10 content-wrapper">
+                <div class="page-header">
+                    <h2>Manajemen Pembayaran</h2>
+                    <p class="text-muted">Kelola tagihan dan pembayaran siswa</p>
+                </div>
+
+                <!-- Stats -->
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="card stat-card bg-success text-white">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h4 class="mb-0">Rp 45.000.000</h4>
+                                    <p class="mb-0">Total Pendapatan</p>
+                                </div>
+                                <i class="bi bi-cash-stack icon"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card stat-card bg-primary text-white">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h4 class="mb-0">180</h4>
+                                    <p class="mb-0">Pembayaran Lunas</p>
+                                </div>
+                                <i class="bi bi-check-circle icon"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card stat-card bg-warning text-white">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h4 class="mb-0">45</h4>
+                                    <p class="mb-0">Belum Lunas</p>
+                                </div>
+                                <i class="bi bi-clock-history icon"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card stat-card bg-danger text-white">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h4 class="mb-0">20</h4>
+                                    <p class="mb-0">Terlambat</p>
+                                </div>
+                                <i class="bi bi-exclamation-triangle icon"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filter -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <input type="text" class="form-control" placeholder="Cari nama atau ID siswa...">
+                            </div>
+                            <div class="col-md-2">
+                                <select class="form-select">
+                                    <option selected>Semua Status</option>
+                                    <option>Lunas</option>
+                                    <option>Belum Lunas</option>
+                                    <option>Terlambat</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <select class="form-select">
+                                    <option selected>Desember 2024</option>
+                                    <option>November 2024</option>
+                                    <option>Oktober 2024</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <button class="btn btn-primary w-100">Filter</button>
+                            </div>
+                            <div class="col-md-3">
+                                <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#addPembayaranModal">
+                                    <i class="bi bi-plus-circle"></i> Input Pembayaran
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Table -->
+                <div class="card">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">Daftar Tagihan & Pembayaran</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>ID Siswa</th>
+                                        <th>Nama Siswa</th>
+                                        <th>Periode</th>
+                                        <th>Tagihan</th>
+                                        <th>Dibayar</th>
+                                        <th>Sisa</th>
+                                        <th>Jatuh Tempo</th>
+                                        <th>Status</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>SIS-2024-001</td>
+                                        <td>Andi Wijaya</td>
+                                        <td>Des 2024</td>
+                                        <td>Rp 500.000</td>
+                                        <td>Rp 500.000</td>
+                                        <td>Rp 0</td>
+                                        <td>10 Des 2024</td>
+                                        <td><span class="badge bg-success">Lunas</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#detailPembayaranModal">
+                                                <i class="bi bi-eye"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-primary">
+                                                <i class="bi bi-printer"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>SIS-2024-002</td>
+                                        <td>Dewi Lestari</td>
+                                        <td>Des 2024</td>
+                                        <td>Rp 500.000</td>
+                                        <td>Rp 250.000</td>
+                                        <td>Rp 250.000</td>
+                                        <td>10 Des 2024</td>
+                                        <td><span class="badge bg-warning">Belum Lunas</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-info">
+                                                <i class="bi bi-eye"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-success">
+                                                <i class="bi bi-cash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>SIS-2024-003</td>
+                                        <td>Budi Santoso</td>
+                                        <td>Des 2024</td>
+                                        <td>Rp 500.000</td>
+                                        <td>Rp 0</td>
+                                        <td>Rp 500.000</td>
+                                        <td>10 Des 2024</td>
+                                        <td><span class="badge bg-danger">Terlambat</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-info">
+                                                <i class="bi bi-eye"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-success">
+                                                <i class="bi bi-cash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>SIS-2024-004</td>
+                                        <td>Siti Nurhaliza</td>
+                                        <td>Des 2024</td>
+                                        <td>Rp 500.000</td>
+                                        <td>Rp 500.000</td>
+                                        <td>Rp 0</td>
+                                        <td>10 Des 2024</td>
+                                        <td><span class="badge bg-success">Lunas</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-info">
+                                                <i class="bi bi-eye"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-primary">
+                                                <i class="bi bi-printer"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>SIS-2024-005</td>
+                                        <td>Rudi Hermawan</td>
+                                        <td>Des 2024</td>
+                                        <td>Rp 500.000</td>
+                                        <td>Rp 300.000</td>
+                                        <td>Rp 200.000</td>
+                                        <td>10 Des 2024</td>
+                                        <td><span class="badge bg-warning">Belum Lunas</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-info">
+                                                <i class="bi bi-eye"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-success">
+                                                <i class="bi bi-cash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detail Pembayaran Modal -->
+    <div class="modal fade" id="detailPembayaranModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Detail Pembayaran</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <h6>Informasi Siswa</h6>
+                            <table class="table table-sm">
+                                <tr><td><strong>ID Siswa</strong></td><td>SIS-2024-001</td></tr>
+                                <tr><td><strong>Nama</strong></td><td>Andi Wijaya</td></tr>
+                                <tr><td><strong>Kelas</strong></td><td>12 IPA</td></tr>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Informasi Tagihan</h6>
+                            <table class="table table-sm">
+                                <tr><td><strong>Periode</strong></td><td>Desember 2024</td></tr>
+                                <tr><td><strong>Total Tagihan</strong></td><td>Rp 500.000</td></tr>
+                                <tr><td><strong>Status</strong></td><td><span class="badge bg-success">Lunas</span></td></tr>
+                            </table>
+                        </div>
+                    </div>
+                    <hr>
+                    <h6>Riwayat Pembayaran</h6>
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Tanggal</th>
+                                    <th>Jumlah</th>
+                                    <th>Metode</th>
+                                    <th>Bukti</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1 Des 2024</td>
+                                    <td>Rp 500.000</td>
+                                    <td>Transfer Bank</td>
+                                    <td><a href="#" class="btn btn-sm btn-info">Lihat</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary">
+                        <i class="bi bi-printer"></i> Cetak Invoice
+                    </button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Pembayaran Modal -->
+    <div class="modal fade" id="addPembayaranModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Input Pembayaran</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Siswa</label>
+                            <select class="form-select" required>
+                                <option selected disabled>Pilih siswa</option>
+                                <option>SIS-2024-001 - Andi Wijaya</option>
+                                <option>SIS-2024-002 - Dewi Lestari</option>
+                                <option>SIS-2024-003 - Budi Santoso</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Periode</label>
+                            <select class="form-select" required>
+                                <option selected>Desember 2024</option>
+                                <option>November 2024</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Jumlah Pembayaran</label>
+                            <input type="number" class="form-control" placeholder="500000" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Metode Pembayaran</label>
+                            <select class="form-select" required>
+                                <option selected disabled>Pilih metode</option>
+                                <option>Transfer Bank</option>
+                                <option>Tunai</option>
+                                <option>E-Wallet</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Tanggal Pembayaran</label>
+                            <input type="date" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Upload Bukti Transfer</label>
+                            <input type="file" class="form-control" accept="image/*">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Keterangan</label>
+                            <textarea class="form-control" rows="2"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-primary">Simpan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

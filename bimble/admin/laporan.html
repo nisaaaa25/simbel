@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan - Sistem Informasi Bimbel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-2 sidebar p-0">
+                <div class="text-center text-white py-4">
+                    <i class="bi bi-book-fill" style="font-size: 2.5rem;"></i>
+                    <h5 class="mt-2">Bimbel System</h5>
+                    <small>Admin Panel</small>
+                </div>
+                <nav class="nav flex-column">
+                    <a class="nav-link" href="dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a>
+                    <a class="nav-link" href="siswa.html"><i class="bi bi-people"></i> Data Siswa</a>
+                    <a class="nav-link" href="tutor.html"><i class="bi bi-person-badge"></i> Data Tutor</a>
+                    <a class="nav-link" href="kelas.html"><i class="bi bi-calendar3"></i> Jadwal Kelas</a>
+                    <a class="nav-link" href="presensi.html"><i class="bi bi-check2-square"></i> Presensi</a>
+                    <a class="nav-link" href="pembayaran.html"><i class="bi bi-cash-coin"></i> Pembayaran</a>
+                    <a class="nav-link" href="materi.html"><i class="bi bi-journal-text"></i> Materi & Tugas</a>
+                    <a class="nav-link active" href="laporan.html"><i class="bi bi-file-earmark-text"></i> Laporan</a>
+                    <a class="nav-link" href="notifikasi.html"><i class="bi bi-bell"></i> Notifikasi</a>
+                    <a class="nav-link" href="../index.html"><i class="bi bi-box-arrow-right"></i> Logout</a>
+                </nav>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-10 content-wrapper">
+                <div class="page-header">
+                    <h2>Laporan</h2>
+                    <p class="text-muted">Generate dan download berbagai laporan</p>
+                </div>
+
+                <!-- Tabs -->
+                <ul class="nav nav-tabs mb-4" role="tablist">
+                    <li class="nav-item">
+                        <a class="nav-link active" data-bs-toggle="tab" href="#pembelajaran">Laporan Pembelajaran</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#pembayaran">Laporan Pembayaran</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#kehadiran">Laporan Kehadiran</a>
+                    </li>
+                </ul>
+
+                <div class="tab-content">
+                    <!-- Laporan Pembelajaran -->
+                    <div class="tab-pane fade show active" id="pembelajaran">
+                        <div class="row mb-4">
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-body text-center">
+                                        <i class="bi bi-file-earmark-bar-graph text-primary" style="font-size: 3rem;"></i>
+                                        <h5 class="mt-3">Laporan Nilai Siswa</h5>
+                                        <p class="text-muted">Laporan nilai tugas dan ujian per siswa atau per kelas</p>
+                                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#laporanNilaiModal">
+                                            <i class="bi bi-download"></i> Generate
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-body text-center">
+                                        <i class="bi bi-journal-check text-success" style="font-size: 3rem;"></i>
+                                        <h5 class="mt-3">Laporan Materi</h5>
+                                        <p class="text-muted">Daftar materi yang telah diupload per mata pelajaran</p>
+                                        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#laporanMateriModal">
+                                            <i class="bi bi-download"></i> Generate
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-body text-center">
+                                        <i class="bi bi-clipboard-check text-info" style="font-size: 3rem;"></i>
+                                        <h5 class="mt-3">Laporan Tugas</h5>
+                                        <p class="text-muted">Statistik pengumpulan tugas dan penilaian</p>
+                                        <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#laporanTugasModal">
+                                            <i class="bi bi-download"></i> Generate
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header bg-white">
+                                <h5 class="mb-0">Riwayat Laporan Pembelajaran</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Tanggal Generate</th>
+                                                <th>Jenis Laporan</th>
+                                                <th>Periode</th>
+                                                <th>Dibuat Oleh</th>
+                                                <th>Aksi</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>4 Des 2024, 10:30</td>
+                                                <td>Laporan Nilai Siswa</td>
+                                                <td>November 2024</td>
+                                                <td>Admin</td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-primary">
+                                                        <i class="bi bi-download"></i> Download
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>1 Des 2024, 14:15</td>
+                                                <td>Laporan Tugas</td>
+                                                <td>November 2024</td>
+                                                <td>Admin</td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-primary">
+                                                        <i class="bi bi-download"></i> Download
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Laporan Pembayaran -->
+                    <div class="tab-pane fade" id="pembayaran">
+                        <div class="row mb-4">
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-body text-center">
+                                        <i class="bi bi-cash-stack text-success" style="font-size: 3rem;"></i>
+                                        <h5 class="mt-3">Laporan Pendapatan</h5>
+                                        <p class="text-muted">Total pendapatan per periode</p>
+                                        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#laporanPendapatanModal">
+                                            <i class="bi bi-download"></i> Generate
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-body text-center">
+                                        <i class="bi bi-receipt text-primary" style="font-size: 3rem;"></i>
+                                        <h5 class="mt-3">Laporan Tagihan</h5>
+                                        <p class="text-muted">Daftar tagihan lunas dan belum lunas</p>
+                                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#laporanTagihanModal">
+                                            <i class="bi bi-download"></i> Generate
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-body text-center">
+                                        <i class="bi bi-exclamation-triangle text-danger" style="font-size: 3rem;"></i>
+                                        <h5 class="mt-3">Laporan Tunggakan</h5>
+                                        <p class="text-muted">Daftar siswa dengan tunggakan pembayaran</p>
+                                        <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#laporanTunggakanModal">
+                                            <i class="bi bi-download"></i> Generate
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header bg-white">
+                                <h5 class="mb-0">Ringkasan Pembayaran Bulan Ini</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row text-center mb-4">
+                                    <div class="col-md-3">
+                                        <h3 class="text-success">Rp 45.000.000</h3>
+                                        <p class="text-muted">Total Pendapatan</p>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <h3 class="text-primary">180</h3>
+                                        <p class="text-muted">Pembayaran Lunas</p>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <h3 class="text-warning">45</h3>
+                                        <p class="text-muted">Belum Lunas</p>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <h3 class="text-danger">Rp 10.000.000</h3>
+                                        <p class="text-muted">Total Tunggakan</p>
+                                    </div>
+                                </div>
+                                <canvas id="paymentChart" height="80"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Laporan Kehadiran -->
+                    <div class="tab-pane fade" id="kehadiran">
+                        <div class="row mb-4">
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-body text-center">
+                                        <i class="bi bi-people text-primary" style="font-size: 3rem;"></i>
+                                        <h5 class="mt-3">Laporan Kehadiran Siswa</h5>
+                                        <p class="text-muted">Rekapan kehadiran siswa per periode</p>
+                                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#laporanKehadiranSiswaModal">
+                                            <i class="bi bi-download"></i> Generate
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-body text-center">
+                                        <i class="bi bi-person-badge text-success" style="font-size: 3rem;"></i>
+                                        <h5 class="mt-3">Laporan Kehadiran Tutor</h5>
+                                        <p class="text-muted">Rekapan kehadiran tutor per periode</p>
+                                        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#laporanKehadiranTutorModal">
+                                            <i class="bi bi-download"></i> Generate
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-body text-center">
+                                        <i class="bi bi-calendar3 text-info" style="font-size: 3rem;"></i>
+                                        <h5 class="mt-3">Laporan Per Kelas</h5>
+                                        <p class="text-muted">Kehadiran per kelas dan mata pelajaran</p>
+                                        <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#laporanKehadiranKelasModal">
+                                            <i class="bi bi-download"></i> Generate
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header bg-white">
+                                <h5 class="mb-0">Statistik Kehadiran Bulan Ini</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row text-center mb-4">
+                                    <div class="col-md-3">
+                                        <h3 class="text-success">85%</h3>
+                                        <p class="text-muted">Rata-rata Kehadiran Siswa</p>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <h3 class="text-primary">95%</h3>
+                                        <p class="text-muted">Rata-rata Kehadiran Tutor</p>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <h3 class="text-warning">32</h3>
+                                        <p class="text-muted">Total Kelas Berlangsung</p>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <h3 class="text-info">245</h3>
+                                        <p class="text-muted">Total Siswa Aktif</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Generate Laporan (Generic) -->
+    <div class="modal fade" id="laporanNilaiModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Generate Laporan Nilai Siswa</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Periode</label>
+                            <select class="form-select">
+                                <option selected>Desember 2024</option>
+                                <option>November 2024</option>
+                                <option>Oktober 2024</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Kelas</label>
+                            <select class="form-select">
+                                <option selected>Semua Kelas</option>
+                                <option>12 IPA</option>
+                                <option>11 IPA</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Format</label>
+                            <select class="form-select">
+                                <option selected>PDF</option>
+                                <option>Excel</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-primary">
+                        <i class="bi bi-download"></i> Download Laporan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Copy modal structure for other report types -->
+    <div class="modal fade" id="laporanMateriModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Generate Laporan Materi</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Periode</label>
+                            <select class="form-select">
+                                <option selected>Desember 2024</option>
+                                <option>November 2024</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Mata Pelajaran</label>
+                            <select class="form-select">
+                                <option selected>Semua Mata Pelajaran</option>
+                                <option>Matematika</option>
+                                <option>Fisika</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Format</label>
+                            <select class="form-select">
+                                <option selected>PDF</option>
+                                <option>Excel</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-success">
+                        <i class="bi bi-download"></i> Download Laporan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>

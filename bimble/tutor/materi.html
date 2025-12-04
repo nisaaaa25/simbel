@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi - Sistem Informasi Bimbel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-2 sidebar p-0">
+                <div class="text-center text-white py-4">
+                    <i class="bi bi-book-fill" style="font-size: 2.5rem;"></i>
+                    <h5 class="mt-2">Bimbel System</h5>
+                    <small>Portal Tutor</small>
+                </div>
+                <nav class="nav flex-column">
+                    <a class="nav-link" href="dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a>
+                    <a class="nav-link" href="jadwal.html"><i class="bi bi-calendar3"></i> Jadwal Mengajar</a>
+                    <a class="nav-link" href="presensi.html"><i class="bi bi-check2-square"></i> Presensi</a>
+                    <a class="nav-link active" href="materi.html"><i class="bi bi-journal-text"></i> Materi</a>
+                    <a class="nav-link" href="tugas.html"><i class="bi bi-clipboard-check"></i> Tugas & Penilaian</a>
+                    <a class="nav-link" href="siswa.html"><i class="bi bi-people"></i> Data Siswa</a>
+                    <a class="nav-link" href="profil.html"><i class="bi bi-person"></i> Profil</a>
+                    <a class="nav-link" href="../index.html"><i class="bi bi-box-arrow-right"></i> Logout</a>
+                </nav>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-10 content-wrapper">
+                <div class="page-header d-flex justify-content-between align-items-center">
+                    <div>
+                        <h2>Materi Pembelajaran</h2>
+                        <p class="text-muted">Kelola materi pembelajaran Anda</p>
+                    </div>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#uploadMateriModal">
+                        <i class="bi bi-upload"></i> Upload Materi Baru
+                    </button>
+                </div>
+
+                <!-- Stats -->
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h3 class="text-primary">15</h3>
+                                <p class="text-muted mb-0">Total Materi</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h3 class="text-success">450</h3>
+                                <p class="text-muted mb-0">Total Views</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h3 class="text-info">320</h3>
+                                <p class="text-muted mb-0">Total Downloads</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h3 class="text-warning">2</h3>
+                                <p class="text-muted mb-0">Upload Minggu Ini</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Materi List -->
+                <div class="card">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">Daftar Materi Saya</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Judul Materi</th>
+                                        <th>Kelas</th>
+                                        <th>Bab</th>
+                                        <th>Tanggal Upload</th>
+                                        <th>Views</th>
+                                        <th>Downloads</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Integral Tak Tentu</td>
+                                        <td>12 IPA</td>
+                                        <td>Bab 5</td>
+                                        <td>1 Des 2024</td>
+                                        <td>45</td>
+                                        <td>30</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-info"><i class="bi bi-eye"></i></button>
+                                            <button class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></button>
+                                            <button class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Modal -->
+    <div class="modal fade" id="uploadMateriModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Upload Materi Baru</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Judul Materi</label>
+                            <input type="text" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Kelas</label>
+                            <select class="form-select" required>
+                                <option>12 IPA</option>
+                                <option>11 IPA</option>
+                                <option>10 IPA</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Upload File</label>
+                            <input type="file" class="form-control" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-primary">Upload</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

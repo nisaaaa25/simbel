@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil - Sistem Informasi Bimbel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-2 sidebar p-0">
+                <div class="text-center text-white py-4">
+                    <i class="bi bi-book-fill" style="font-size: 2.5rem;"></i>
+                    <h5 class="mt-2">Bimbel System</h5>
+                    <small>Portal Tutor</small>
+                </div>
+                <nav class="nav flex-column">
+                    <a class="nav-link" href="dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a>
+                    <a class="nav-link" href="jadwal.html"><i class="bi bi-calendar3"></i> Jadwal Mengajar</a>
+                    <a class="nav-link" href="presensi.html"><i class="bi bi-check2-square"></i> Presensi</a>
+                    <a class="nav-link" href="materi.html"><i class="bi bi-journal-text"></i> Materi</a>
+                    <a class="nav-link" href="tugas.html"><i class="bi bi-clipboard-check"></i> Tugas & Penilaian</a>
+                    <a class="nav-link" href="siswa.html"><i class="bi bi-people"></i> Data Siswa</a>
+                    <a class="nav-link active" href="profil.html"><i class="bi bi-person"></i> Profil</a>
+                    <a class="nav-link" href="../index.html"><i class="bi bi-box-arrow-right"></i> Logout</a>
+                </nav>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-10 content-wrapper">
+                <div class="page-header">
+                    <h2>Profil Saya</h2>
+                    <p class="text-muted">Kelola informasi profil Anda</p>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <img src="https://ui-avatars.com/api/?name=Budi+Santoso&size=150&background=0D6EFD&color=fff" class="rounded-circle mb-3" alt="Profile">
+                                <h4>Budi Santoso, S.Pd</h4>
+                                <p class="text-muted">Tutor Matematika</p>
+                                <button class="btn btn-primary btn-sm">
+                                    <i class="bi bi-camera"></i> Ganti Foto
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="card mt-3">
+                            <div class="card-body">
+                                <h6>Statistik</h6>
+                                <hr>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Total Siswa</span>
+                                    <strong>45</strong>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Kehadiran</span>
+                                    <strong>95%</strong>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Materi Diupload</span>
+                                    <strong>15</strong>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <span>Pengalaman</span>
+                                    <strong>5 Tahun</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-8">
+                        <div class="card">
+                            <div class="card-header bg-white">
+                                <h5 class="mb-0">Informasi Pribadi</h5>
+                            </div>
+                            <div class="card-body">
+                                <form>
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Nama Lengkap</label>
+                                            <input type="text" class="form-control" value="Budi Santoso">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Gelar</label>
+                                            <input type="text" class="form-control" value="S.Pd">
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Email</label>
+                                            <input type="email" class="form-control" value="budi.santoso@email.com">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">No. Telepon</label>
+                                            <input type="tel" class="form-control" value="081234567801">
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Mata Pelajaran</label>
+                                        <input type="text" class="form-control" value="Matematika" readonly>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Alamat</label>
+                                        <textarea class="form-control" rows="3">Jl. Pendidikan No. 45, Jakarta</textarea>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Pendidikan Terakhir</label>
+                                            <input type="text" class="form-control" value="S1 Pendidikan Matematika">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Pengalaman Mengajar</label>
+                                            <input type="text" class="form-control" value="5 Tahun">
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="bi bi-save"></i> Simpan Perubahan
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <div class="card mt-3">
+                            <div class="card-header bg-white">
+                                <h5 class="mb-0">Ubah Password</h5>
+                            </div>
+                            <div class="card-body">
+                                <form>
+                                    <div class="mb-3">
+                                        <label class="form-label">Password Lama</label>
+                                        <input type="password" class="form-control">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Password Baru</label>
+                                        <input type="password" class="form-control">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Konfirmasi Password Baru</label>
+                                        <input type="password" class="form-control">
+                                    </div>
+                                    <button type="submit" class="btn btn-warning">
+                                        <i class="bi bi-key"></i> Ubah Password
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

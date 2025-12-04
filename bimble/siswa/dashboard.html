@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Siswa - Sistem Informasi Bimbel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-2 sidebar p-0">
+                <div class="text-center text-white py-4">
+                    <i class="bi bi-book-fill" style="font-size: 2.5rem;"></i>
+                    <h5 class="mt-2">Bimbel System</h5>
+                    <small>Portal Siswa</small>
+                </div>
+                <nav class="nav flex-column">
+                    <a class="nav-link active" href="dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a>
+                    <a class="nav-link" href="jadwal.html"><i class="bi bi-calendar3"></i> Jadwal Kelas</a>
+                    <a class="nav-link" href="materi.html"><i class="bi bi-journal-text"></i> Materi</a>
+                    <a class="nav-link" href="tugas.html"><i class="bi bi-clipboard-check"></i> Tugas</a>
+                    <a class="nav-link" href="nilai.html"><i class="bi bi-bar-chart"></i> Nilai</a>
+                    <a class="nav-link" href="pembayaran.html"><i class="bi bi-cash-coin"></i> Pembayaran</a>
+                    <a class="nav-link" href="profil.html"><i class="bi bi-person"></i> Profil</a>
+                    <a class="nav-link" href="../index.html"><i class="bi bi-box-arrow-right"></i> Logout</a>
+                </nav>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-10 content-wrapper">
+                <!-- Header -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h2>Dashboard Siswa</h2>
+                        <p class="text-muted">Selamat datang, Andi Wijaya!</p>
+                    </div>
+                    <div>
+                        <span class="badge bg-success">Siswa Aktif</span>
+                    </div>
+                </div>
+
+                <!-- Profile Card -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-md-2 text-center">
+                                <img src="https://ui-avatars.com/api/?name=Andi+Wijaya&size=100&background=0D6EFD&color=fff" class="rounded-circle" alt="Profile">
+                            </div>
+                            <div class="col-md-7">
+                                <h4>Andi Wijaya</h4>
+                                <p class="mb-1"><i class="bi bi-card-text"></i> ID: SIS-2024-001</p>
+                                <p class="mb-1"><i class="bi bi-book"></i> Kelas: 12 IPA</p>
+                                <p class="mb-0"><i class="bi bi-envelope"></i> andi.wijaya@email.com</p>
+                            </div>
+                            <div class="col-md-3 text-end">
+                                <div class="mb-2">
+                                    <small class="text-muted">Kehadiran</small>
+                                    <h4 class="text-success">90%</h4>
+                                </div>
+                                <div>
+                                    <small class="text-muted">Rata-rata Nilai</small>
+                                    <h4 class="text-primary">85</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="card stat-card bg-primary text-white">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h3 class="mb-0">8</h3>
+                                    <p class="mb-0">Kelas Minggu Ini</p>
+                                </div>
+                                <i class="bi bi-calendar3 icon"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card stat-card bg-warning text-white">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h3 class="mb-0">3</h3>
+                                    <p class="mb-0">Tugas Aktif</p>
+                                </div>
+                                <i class="bi bi-clipboard-check icon"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card stat-card bg-success text-white">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h3 class="mb-0">12</h3>
+                                    <p class="mb-0">Materi Tersedia</p>
+                                </div>
+                                <i class="bi bi-journal-text icon"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card stat-card bg-info text-white">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h3 class="mb-0">Lunas</h3>
+                                    <p class="mb-0">Status Pembayaran</p>
+                                </div>
+                                <i class="bi bi-cash-coin icon"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jadwal Hari Ini -->
+                <div class="row mb-4">
+                    <div class="col-md-8">
+                        <div class="card">
+                            <div class="card-header bg-white">
+                                <h5 class="mb-0">Jadwal Kelas Hari Ini</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="list-group list-group-flush">
+                                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="mb-1">Matematika</h6>
+                                            <small class="text-muted">
+                                                <i class="bi bi-clock"></i> 08:00 - 10:00 | 
+                                                <i class="bi bi-person"></i> Budi Santoso, S.Pd | 
+                                                <i class="bi bi-geo-alt"></i> Ruang A1
+                                            </small>
+                                        </div>
+                                        <span class="badge bg-success">Berlangsung</span>
+                                    </div>
+                                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="mb-1">Fisika</h6>
+                                            <small class="text-muted">
+                                                <i class="bi bi-clock"></i> 10:30 - 12:30 | 
+                                                <i class="bi bi-person"></i> Siti Aminah, M.Pd | 
+                                                <i class="bi bi-geo-alt"></i> Ruang A2
+                                            </small>
+                                        </div>
+                                        <span class="badge bg-warning">Akan Datang</span>
+                                    </div>
+                                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="mb-1">Kimia</h6>
+                                            <small class="text-muted">
+                                                <i class="bi bi-clock"></i> 13:00 - 15:00 | 
+                                                <i class="bi bi-person"></i> Ahmad Fauzi, S.Si | 
+                                                <i class="bi bi-geo-alt"></i> Lab Kimia
+                                            </small>
+                                        </div>
+                                        <span class="badge bg-warning">Akan Datang</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notifikasi -->
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-header bg-white">
+                                <h5 class="mb-0">Notifikasi</h5>
+                            </div>
+                            <div class="card-body" style="max-height: 400px; overflow-y: auto;">
+                                <div class="list-group list-group-flush">
+                                    <div class="list-group-item px-0">
+                                        <div class="d-flex align-items-start">
+                                            <i class="bi bi-bell-fill text-warning me-2"></i>
+                                            <div>
+                                                <p class="mb-1 small"><strong>Pengingat Tugas</strong></p>
+                                                <p class="mb-0 small text-muted">Deadline tugas Matematika besok!</p>
+                                                <small class="text-muted">2 jam lalu</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="list-group-item px-0">
+                                        <div class="d-flex align-items-start">
+                                            <i class="bi bi-file-earmark-text text-success me-2"></i>
+                                            <div>
+                                                <p class="mb-1 small"><strong>Materi Baru</strong></p>
+                                                <p class="mb-0 small text-muted">Materi Fisika Bab 8 telah diupload</p>
+                                                <small class="text-muted">5 jam lalu</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="list-group-item px-0">
+                                        <div class="d-flex align-items-start">
+                                            <i class="bi bi-check-circle text-primary me-2"></i>
+                                            <div>
+                                                <p class="mb-1 small"><strong>Nilai Tersedia</strong></p>
+                                                <p class="mb-0 small text-muted">Nilai Quiz Kimia sudah keluar</p>
+                                                <small class="text-muted">1 hari lalu</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tugas & Nilai -->
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">Tugas Aktif</h5>
+                                <a href="tugas.html" class="btn btn-sm btn-outline-primary">Lihat Semua</a>
+                            </div>
+                            <div class="card-body">
+                                <div class="list-group list-group-flush">
+                                    <div class="list-group-item px-0">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <h6 class="mb-1">Latihan Soal Integral</h6>
+                                                <small class="text-muted">Matematika</small>
+                                            </div>
+                                            <span class="badge bg-danger">Besok</span>
+                                        </div>
+                                        <div class="progress mt-2" style="height: 5px;">
+                                            <div class="progress-bar bg-danger" style="width: 80%"></div>
+                                        </div>
+                                        <small class="text-muted">Deadline: 5 Des 2024</small>
+                                    </div>
+                                    <div class="list-group-item px-0">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <h6 class="mb-1">Laporan Praktikum</h6>
+                                                <small class="text-muted">Fisika</small>
+                                            </div>
+                                            <span class="badge bg-warning">3 Hari</span>
+                                        </div>
+                                        <div class="progress mt-2" style="height: 5px;">
+                                            <div class="progress-bar bg-warning" style="width: 50%"></div>
+                                        </div>
+                                        <small class="text-muted">Deadline: 8 Des 2024</small>
+                                    </div>
+                                    <div class="list-group-item px-0">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <h6 class="mb-1">Essay Reaksi Redoks</h6>
+                                                <small class="text-muted">Kimia</small>
+                                            </div>
+                                            <span class="badge bg-success">1 Minggu</span>
+                                        </div>
+                                        <div class="progress mt-2" style="height: 5px;">
+                                            <div class="progress-bar bg-success" style="width: 20%"></div>
+                                        </div>
+                                        <small class="text-muted">Deadline: 12 Des 2024</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">Nilai Terbaru</h5>
+                                <a href="nilai.html" class="btn btn-sm btn-outline-primary">Lihat Semua</a>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-sm">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Mata Pelajaran</th>
+                                                <th>Tugas</th>
+                                                <th>Nilai</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Matematika</td>
+                                                <td>Quiz Bab 4</td>
+                                                <td><span class="badge bg-success">85</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Fisika</td>
+                                                <td>Tugas Gelombang</td>
+                                                <td><span class="badge bg-success">90</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Kimia</td>
+                                                <td>Quiz Redoks</td>
+                                                <td><span class="badge bg-success">88</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Biologi</td>
+                                                <td>Laporan Praktikum</td>
+                                                <td><span class="badge bg-warning">75</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>B. Inggris</td>
+                                                <td>Essay Writing</td>
+                                                <td><span class="badge bg-success">92</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

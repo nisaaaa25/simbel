@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi & Tugas - Sistem Informasi Bimbel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-2 sidebar p-0">
+                <div class="text-center text-white py-4">
+                    <i class="bi bi-book-fill" style="font-size: 2.5rem;"></i>
+                    <h5 class="mt-2">Bimbel System</h5>
+                    <small>Admin Panel</small>
+                </div>
+                <nav class="nav flex-column">
+                    <a class="nav-link" href="dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a>
+                    <a class="nav-link" href="siswa.html"><i class="bi bi-people"></i> Data Siswa</a>
+                    <a class="nav-link" href="tutor.html"><i class="bi bi-person-badge"></i> Data Tutor</a>
+                    <a class="nav-link" href="kelas.html"><i class="bi bi-calendar3"></i> Jadwal Kelas</a>
+                    <a class="nav-link" href="presensi.html"><i class="bi bi-check2-square"></i> Presensi</a>
+                    <a class="nav-link" href="pembayaran.html"><i class="bi bi-cash-coin"></i> Pembayaran</a>
+                    <a class="nav-link active" href="materi.html"><i class="bi bi-journal-text"></i> Materi & Tugas</a>
+                    <a class="nav-link" href="laporan.html"><i class="bi bi-file-earmark-text"></i> Laporan</a>
+                    <a class="nav-link" href="notifikasi.html"><i class="bi bi-bell"></i> Notifikasi</a>
+                    <a class="nav-link" href="../index.html"><i class="bi bi-box-arrow-right"></i> Logout</a>
+                </nav>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-10 content-wrapper">
+                <div class="page-header">
+                    <h2>Materi & Tugas Online</h2>
+                    <p class="text-muted">Kelola materi pembelajaran dan tugas siswa</p>
+                </div>
+
+                <!-- Tabs -->
+                <ul class="nav nav-tabs mb-4" role="tablist">
+                    <li class="nav-item">
+                        <a class="nav-link active" data-bs-toggle="tab" href="#materi">Materi Pembelajaran</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#tugas">Tugas Siswa</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#nilai">Penilaian</a>
+                    </li>
+                </ul>
+
+                <div class="tab-content">
+                    <!-- Materi -->
+                    <div class="tab-pane fade show active" id="materi">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div>
+                                <select class="form-select d-inline-block w-auto me-2">
+                                    <option selected>Semua Mata Pelajaran</option>
+                                    <option>Matematika</option>
+                                    <option>Fisika</option>
+                                    <option>Kimia</option>
+                                </select>
+                                <select class="form-select d-inline-block w-auto">
+                                    <option selected>Semua Kelas</option>
+                                    <option>12 IPA</option>
+                                    <option>11 IPA</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#uploadMateriModal">
+                                <i class="bi bi-upload"></i> Upload Materi
+                            </button>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <span class="badge bg-primary">Matematika</span>
+                                            <div class="dropdown">
+                                                <button class="btn btn-sm btn-link" data-bs-toggle="dropdown">
+                                                    <i class="bi bi-three-dots-vertical"></i>
+                                                </button>
+                                                <ul class="dropdown-menu">
+                                                    <li><a class="dropdown-item" href="#"><i class="bi bi-pencil"></i> Edit</a></li>
+                                                    <li><a class="dropdown-item" href="#"><i class="bi bi-trash"></i> Hapus</a></li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <h5 class="card-title">Integral Tak Tentu</h5>
+                                        <p class="text-muted small mb-2">Kelas 12 IPA | Bab 5</p>
+                                        <p class="card-text small">Materi lengkap tentang integral tak tentu beserta contoh soal dan pembahasan.</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <small class="text-muted">
+                                                <i class="bi bi-file-pdf"></i> PDF - 2.5 MB
+                                            </small>
+                                            <a href="#" class="btn btn-sm btn-outline-primary">
+                                                <i class="bi bi-download"></i> Download
+                                            </a>
+                                        </div>
+                                        <hr>
+                                        <small class="text-muted">
+                                            <i class="bi bi-person"></i> Budi Santoso, S.Pd<br>
+                                            <i class="bi bi-calendar"></i> 1 Des 2024
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <span class="badge bg-success">Fisika</span>
+                                            <div class="dropdown">
+                                                <button class="btn btn-sm btn-link" data-bs-toggle="dropdown">
+                                                    <i class="bi bi-three-dots-vertical"></i>
+                                                </button>
+                                                <ul class="dropdown-menu">
+                                                    <li><a class="dropdown-item" href="#"><i class="bi bi-pencil"></i> Edit</a></li>
+                                                    <li><a class="dropdown-item" href="#"><i class="bi bi-trash"></i> Hapus</a></li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <h5 class="card-title">Gelombang Elektromagnetik</h5>
+                                        <p class="text-muted small mb-2">Kelas 11 IPA | Bab 8</p>
+                                        <p class="card-text small">Penjelasan lengkap tentang gelombang elektromagnetik dan aplikasinya.</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <small class="text-muted">
+                                                <i class="bi bi-file-ppt"></i> PPT - 5.2 MB
+                                            </small>
+                                            <a href="#" class="btn btn-sm btn-outline-primary">
+                                                <i class="bi bi-download"></i> Download
+                                            </a>
+                                        </div>
+                                        <hr>
+                                        <small class="text-muted">
+                                            <i class="bi bi-person"></i> Siti Aminah, M.Pd<br>
+                                            <i class="bi bi-calendar"></i> 28 Nov 2024
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <span class="badge bg-warning">Kimia</span>
+                                            <div class="dropdown">
+                                                <button class="btn btn-sm btn-link" data-bs-toggle="dropdown">
+                                                    <i class="bi bi-three-dots-vertical"></i>
+                                                </button>
+                                                <ul class="dropdown-menu">
+                                                    <li><a class="dropdown-item" href="#"><i class="bi bi-pencil"></i> Edit</a></li>
+                                                    <li><a class="dropdown-item" href="#"><i class="bi bi-trash"></i> Hapus</a></li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <h5 class="card-title">Reaksi Redoks</h5>
+                                        <p class="text-muted small mb-2">Kelas 12 IPA | Bab 3</p>
+                                        <p class="card-text small">Materi reaksi reduksi dan oksidasi lengkap dengan contoh soal.</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <small class="text-muted">
+                                                <i class="bi bi-file-pdf"></i> PDF - 1.8 MB
+                                            </small>
+                                            <a href="#" class="btn btn-sm btn-outline-primary">
+                                                <i class="bi bi-download"></i> Download
+                                            </a>
+                                        </div>
+                                        <hr>
+                                        <small class="text-muted">
+                                            <i class="bi bi-person"></i> Ahmad Fauzi, S.Si<br>
+                                            <i class="bi bi-calendar"></i> 25 Nov 2024
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tugas -->
+                    <div class="tab-pane fade" id="tugas">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div>
+                                <button class="btn btn-outline-primary btn-sm me-2">Semua</button>
+                                <button class="btn btn-outline-warning btn-sm me-2">Aktif</button>
+                                <button class="btn btn-outline-success btn-sm me-2">Selesai</button>
+                                <button class="btn btn-outline-danger btn-sm">Terlambat</button>
+                            </div>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addTugasModal">
+                                <i class="bi bi-plus-circle"></i> Buat Tugas Baru
+                            </button>
+                        </div>
+
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div class="flex-grow-1">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <span class="badge bg-primary me-2">Matematika</span>
+                                            <span class="badge bg-warning">Aktif</span>
+                                        </div>
+                                        <h5>Latihan Soal Integral</h5>
+                                        <p class="text-muted mb-2">Kelas 12 IPA | Budi Santoso, S.Pd</p>
+                                        <p class="mb-2">Kerjakan 20 soal integral tak tentu dan tentu. Upload jawaban dalam format PDF.</p>
+                                        <div class="d-flex align-items-center text-muted small">
+                                            <i class="bi bi-calendar me-1"></i> Deadline: 10 Des 2024
+                                            <span class="mx-2">|</span>
+                                            <i class="bi bi-people me-1"></i> 25/30 siswa mengumpulkan
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-sm btn-info mb-2" data-bs-toggle="modal" data-bs-target="#detailTugasModal">
+                                            <i class="bi bi-eye"></i> Detail
+                                        </button>
+                                        <button class="btn btn-sm btn-warning mb-2">
+                                            <i class="bi bi-pencil"></i> Edit
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div class="flex-grow-1">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <span class="badge bg-success me-2">Fisika</span>
+                                            <span class="badge bg-warning">Aktif</span>
+                                        </div>
+                                        <h5>Laporan Praktikum Gelombang</h5>
+                                        <p class="text-muted mb-2">Kelas 11 IPA | Siti Aminah, M.Pd</p>
+                                        <p class="mb-2">Buat laporan praktikum tentang percobaan gelombang bunyi.</p>
+                                        <div class="d-flex align-items-center text-muted small">
+                                            <i class="bi bi-calendar me-1"></i> Deadline: 8 Des 2024
+                                            <span class="mx-2">|</span>
+                                            <i class="bi bi-people me-1"></i> 18/28 siswa mengumpulkan
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-sm btn-info mb-2">
+                                            <i class="bi bi-eye"></i> Detail
+                                        </button>
+                                        <button class="btn btn-sm btn-warning mb-2">
+                                            <i class="bi bi-pencil"></i> Edit
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div class="flex-grow-1">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <span class="badge bg-warning me-2">Kimia</span>
+                                            <span class="badge bg-success">Selesai</span>
+                                        </div>
+                                        <h5>Quiz Reaksi Redoks</h5>
+                                        <p class="text-muted mb-2">Kelas 12 IPA | Ahmad Fauzi, S.Si</p>
+                                        <p class="mb-2">Quiz online tentang materi reaksi reduksi dan oksidasi.</p>
+                                        <div class="d-flex align-items-center text-muted small">
+                                            <i class="bi bi-calendar me-1"></i> Deadline: 1 Des 2024
+                                            <span class="mx-2">|</span>
+                                            <i class="bi bi-people me-1"></i> 30/30 siswa mengumpulkan
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-sm btn-info mb-2">
+                                            <i class="bi bi-eye"></i> Detail
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Penilaian -->
+                    <div class="tab-pane fade" id="nilai">
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <select class="form-select">
+                                            <option selected>Latihan Soal Integral</option>
+                                            <option>Laporan Praktikum Gelombang</option>
+                                            <option>Quiz Reaksi Redoks</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <button class="btn btn-primary">Tampilkan</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header bg-white">
+                                <h5 class="mb-0">Penilaian Tugas: Latihan Soal Integral</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>ID Siswa</th>
+                                                <th>Nama Siswa</th>
+                                                <th>Tanggal Kumpul</th>
+                                                <th>File</th>
+                                                <th>Nilai</th>
+                                                <th>Aksi</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>SIS-2024-001</td>
+                                                <td>Andi Wijaya</td>
+                                                <td>3 Des 2024, 14:30</td>
+                                                <td><a href="#" class="btn btn-sm btn-outline-primary"><i class="bi bi-download"></i> Download</a></td>
+                                                <td><input type="number" class="form-control form-control-sm" style="width: 80px;" value="85"></td>
+                                                <td><button class="btn btn-sm btn-success">Simpan</button></td>
+                                            </tr>
+                                            <tr>
+                                                <td>SIS-2024-002</td>
+                                                <td>Dewi Lestari</td>
+                                                <td>2 Des 2024, 20:15</td>
+                                                <td><a href="#" class="btn btn-sm btn-outline-primary"><i class="bi bi-download"></i> Download</a></td>
+                                                <td><input type="number" class="form-control form-control-sm" style="width: 80px;" value="90"></td>
+                                                <td><button class="btn btn-sm btn-success">Simpan</button></td>
+                                            </tr>
+                                            <tr>
+                                                <td>SIS-2024-003</td>
+                                                <td>Budi Santoso</td>
+                                                <td>4 Des 2024, 09:00</td>
+                                                <td><a href="#" class="btn btn-sm btn-outline-primary"><i class="bi bi-download"></i> Download</a></td>
+                                                <td><input type="number" class="form-control form-control-sm" style="width: 80px;"></td>
+                                                <td><button class="btn btn-sm btn-success">Simpan</button></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Materi Modal -->
+    <div class="modal fade" id="uploadMateriModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Upload Materi</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Judul Materi</label>
+                            <input type="text" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Mata Pelajaran</label>
+                            <select class="form-select" required>
+                                <option selected disabled>Pilih mata pelajaran</option>
+                                <option>Matematika</option>
+                                <option>Fisika</option>
+                                <option>Kimia</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Kelas</label>
+                            <select class="form-select" required>
+                                <option selected disabled>Pilih kelas</option>
+                                <option>12 IPA</option>
+                                <option>11 IPA</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Deskripsi</label>
+                            <textarea class="form-control" rows="3"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Upload File</label>
+                            <input type="file" class="form-control" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-primary">Upload</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Tugas Modal -->
+    <div class="modal fade" id="addTugasModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Buat Tugas Baru</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Judul Tugas</label>
+                            <input type="text" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Mata Pelajaran</label>
+                            <select class="form-select" required>
+                                <option selected disabled>Pilih mata pelajaran</option>
+                                <option>Matematika</option>
+                                <option>Fisika</option>
+                                <option>Kimia</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Kelas</label>
+                            <select class="form-select" required>
+                                <option selected disabled>Pilih kelas</option>
+                                <option>12 IPA</option>
+                                <option>11 IPA</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Deskripsi Tugas</label>
+                            <textarea class="form-control" rows="4" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Deadline</label>
+                            <input type="datetime-local" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Lampiran (Opsional)</label>
+                            <input type="file" class="form-control">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-primary">Buat Tugas</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detail Tugas Modal -->
+    <div class="modal fade" id="detailTugasModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Detail Tugas</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h5>Latihan Soal Integral</h5>
+                    <p class="text-muted">Matematika - Kelas 12 IPA</p>
+                    <hr>
+                    <p>Kerjakan 20 soal integral tak tentu dan tentu. Upload jawaban dalam format PDF.</p>
+                    <p><strong>Deadline:</strong> 10 Desember 2024, 23:59</p>
+                    <p><strong>Status:</strong> <span class="badge bg-warning">Aktif</span></p>
+                    <hr>
+                    <h6>Statistik Pengumpulan</h6>
+                    <p>25 dari 30 siswa telah mengumpulkan (83%)</p>
+                    <div class="progress mb-3">
+                        <div class="progress-bar bg-success" style="width: 83%">83%</div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
